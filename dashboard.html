@@ -760,6 +760,7 @@ body.pro-tier .pro-membership-banner {
 <button data-page="profile" onclick="showPage('profile')">Profile</button>
 <button data-page="support" onclick="showPage('support')">Support</button>
 <button data-page="settings" onclick="showPage('settings')">Settings</button>
+<button id="adminNav" data-page="admin" onclick="showPage('admin')" style="display:none">Admin</button>
 </nav>
 <div class="right"><img id="avatar" class="avatar hidden" alt="Discord avatar"><span id="userLabel" class="muted" style="font-size:12px">Not connected</span></div></header>
 <main class="layout">
@@ -880,6 +881,37 @@ body.pro-tier .pro-membership-banner {
 
 
 id="apiStatus">Checking API…</span></div></section>
+
+
+<section id="admin" class="page">
+<div class="hero">
+  <div>
+    <div class="eyebrow">Platform administration</div>
+    <h1>Admin Control Center<span style="color:var(--red)">.</span></h1>
+    <p class="muted">LUNEX PROTECT platform-wide statistics and script controls.</p>
+  </div>
+  <button class="secondary" onclick="loadAdminOverview()">↻ Refresh</button>
+</div>
+
+<div class="grid">
+  <div class="card statcard"><div class="statlabel">PRO USERS</div><div class="statnum" id="adminProUsers">—</div><div class="statfoot">Active Pro memberships</div></div>
+  <div class="card statcard"><div class="statlabel">PREMIUM USERS</div><div class="statnum" id="adminPremiumUsers">—</div><div class="statfoot">Active Premium memberships</div></div>
+  <div class="card statcard"><div class="statlabel">TOTAL SCRIPTS</div><div class="statnum" id="adminTotalScripts">—</div><div class="statfoot">Across the platform</div></div>
+  <div class="card statcard"><div class="statlabel">ACTIVE KEYS</div><div class="statnum" id="adminActiveKeys">—</div><div class="statfoot">Redeemed and unexpired</div></div>
+  <div class="card statcard"><div class="statlabel">ENABLED SCRIPTS</div><div class="statnum" id="adminEnabledScripts">—</div><div class="statfoot">Currently enabled</div></div>
+  <div class="card statcard"><div class="statlabel">DISABLED SCRIPTS</div><div class="statnum" id="adminDisabledScripts">—</div><div class="statfoot">Currently disabled</div></div>
+</div>
+
+<div class="card">
+  <h2>Global script controls</h2>
+  <p class="muted">These actions change the enabled status of every script. They do not delete scripts or change memberships.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="action" onclick="adminToggleScripts(true)">Enable all scripts</button>
+    <button class="action danger" onclick="adminToggleScripts(false)">Disable all scripts</button>
+  </div>
+  <p class="status" id="adminStatus">Owner access only.</p>
+</div>
+</section>
 
 <section id="obfuscator" class="page">
   <div class="obf-hero">
@@ -1034,13 +1066,56 @@ async function saveMaintenanceSettings() {
   }
 }
 
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='scripts')loadScripts();
+
+async function loadAdminOverview(){
+  const status = $('adminStatus');
+  if(String(currentUser?.id || '') !== LUNEX_DASHBOARD_OWNER_ID) return;
+  if(status) status.textContent = 'Loading platform statistics...';
+
+  try {
+    const data = await api('/admin/overview');
+    $('adminProUsers').textContent = data.proUsers ?? 0;
+    $('adminPremiumUsers').textContent = data.premiumUsers ?? 0;
+    $('adminTotalScripts').textContent = data.totalScripts ?? 0;
+    $('adminActiveKeys').textContent = data.activeKeys ?? 0;
+    $('adminEnabledScripts').textContent = data.enabledScripts ?? 0;
+    $('adminDisabledScripts').textContent = data.disabledScripts ?? 0;
+    if(status) status.textContent = 'Platform statistics updated.';
+  } catch (e) {
+    if(status) status.textContent = 'Admin request failed: ' + e.message;
+  }
+}
+
+async function adminToggleScripts(enabled){
+  if(String(currentUser?.id || '') !== LUNEX_DASHBOARD_OWNER_ID) return;
+
+  const action = enabled ? 'ENABLE' : 'DISABLE';
+  if(!confirm(action + ' every script on the platform? This changes script availability but does not delete anything.')) return;
+
+  const status = $('adminStatus');
+  if(status) status.textContent = 'Updating scripts...';
+
+  try {
+    const result = await api('/admin/scripts/toggle-all', {
+      method: 'POST',
+      body: JSON.stringify({enabled})
+    });
+    if(status) status.textContent =
+      (enabled ? 'Enabled' : 'Disabled') + ' scripts. Changed: ' + result.changed;
+    await loadAdminOverview();
+    if(typeof loadScripts === 'function') loadScripts();
+  } catch (e) {
+    if(status) status.textContent = 'Script update failed: ' + e.message;
+  }
+}
+
+function showPage(id){if(id==='admin'&&String(currentUser?.id||'')!==LUNEX_DASHBOARD_OWNER_ID)return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='scripts')loadScripts();if(id==='admin')loadAdminOverview();
  if(id==='obfuscator')loadObfuscatorUsage();if(id==='activity')loadActivity();if(id==='support')loadTickets();if(id==='settings'&&String(currentUser?.id||'')===LUNEX_DASHBOARD_OWNER_ID)loadMaintenanceSettings()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function fmt(ts){return ts?new Date(ts).toLocaleString():'—'}
 function activityElement(a){const wrap=node('div','activityrow');wrap.append(node('span','dot'));const body=node('div');body.append(node('strong','',a.action||'Activity'));body.append(node('small','',`${a.details||''} · ${fmt(a.created_at)}`));wrap.append(body);return wrap}
-async function loadMe(){if(!token()){location.href=API+'/auth/discord';return}try{const data=await api('/auth/me',{headers:{}});currentUser=data.user;if($('ownerMaintenanceCard'))$('ownerMaintenanceCard').style.display=String(currentUser.id)===LUNEX_DASHBOARD_OWNER_ID?'':'none';membership=data.membership||{};applyTierTheme(membership.plan||'standard');const name=currentUser.username||'Discord user';$('userLabel').textContent=name;$('profileName').textContent=name;$('profileId').textContent='Discord ID: '+currentUser.id;$('profilePlan').textContent=cap(membership.plan||'standard');$('membershipPlan').textContent=cap(membership.plan||'standard');$('planName').textContent=cap(membership.plan||'standard');const expiry=membership.expiresAt?'Expires: '+fmt(membership.expiresAt):'No paid membership active';$('profileExpiry').textContent=expiry;$('membershipExpiry').textContent=expiry;$('statPlan').textContent=cap(membership.plan||'standard');$('statExpiry').textContent=expiry;const avatar=currentUser.avatar?`https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png?size=128`:'';if(avatar){$('avatar').src=avatar;$('avatar').classList.remove('hidden');$('profileAvatar').src=avatar}else $('profileAvatar').src='';const limit={standard:10,pro:20,premium:Infinity}[(membership.plan||'standard').toLowerCase()]??10;const used=membership.uploadCount||0;$('planDescription').textContent=limit===Infinity?'Unlimited script uploads':`${limit} script uploads included`;$('uploadUsage').textContent=limit===Infinity?`${used} uploads used · Unlimited plan`:`${used} / ${limit} uploads used`;$('uploadProgress').style.width=limit===Infinity?'100%':Math.min(100,used/limit*100)+'%';$('apiStatus').textContent='Connected';$('apiStatus').className='pill ok';}catch(e){$('apiStatus').textContent='Connection issue';$('apiStatus').className='pill red';console.error(e)}}
+async function loadMe(){if(!token()){location.href=API+'/auth/discord';return}try{const data=await api('/auth/me',{headers:{}});currentUser=data.user;if($('adminNav'))$('adminNav').style.display=String(currentUser.id)===LUNEX_DASHBOARD_OWNER_ID?'':'none';if($('ownerMaintenanceCard'))$('ownerMaintenanceCard').style.display=String(currentUser.id)===LUNEX_DASHBOARD_OWNER_ID?'':'none';membership=data.membership||{};applyTierTheme(membership.plan||'standard');const name=currentUser.username||'Discord user';$('userLabel').textContent=name;$('profileName').textContent=name;$('profileId').textContent='Discord ID: '+currentUser.id;$('profilePlan').textContent=cap(membership.plan||'standard');$('membershipPlan').textContent=cap(membership.plan||'standard');$('planName').textContent=cap(membership.plan||'standard');const expiry=membership.expiresAt?'Expires: '+fmt(membership.expiresAt):'No paid membership active';$('profileExpiry').textContent=expiry;$('membershipExpiry').textContent=expiry;$('statPlan').textContent=cap(membership.plan||'standard');$('statExpiry').textContent=expiry;const avatar=currentUser.avatar?`https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png?size=128`:'';if(avatar){$('avatar').src=avatar;$('avatar').classList.remove('hidden');$('profileAvatar').src=avatar}else $('profileAvatar').src='';const limit={standard:10,pro:20,premium:Infinity}[(membership.plan||'standard').toLowerCase()]??10;const used=membership.uploadCount||0;$('planDescription').textContent=limit===Infinity?'Unlimited script uploads':`${limit} script uploads included`;$('uploadUsage').textContent=limit===Infinity?`${used} uploads used · Unlimited plan`:`${used} / ${limit} uploads used`;$('uploadProgress').style.width=limit===Infinity?'100%':Math.min(100,used/limit*100)+'%';$('apiStatus').textContent='Connected';$('apiStatus').className='pill ok';}catch(e){$('apiStatus').textContent='Connection issue';$('apiStatus').className='pill red';console.error(e)}}
 
 function applyTierTheme(plan) {
   const tier = String(plan || "standard").toLowerCase();
