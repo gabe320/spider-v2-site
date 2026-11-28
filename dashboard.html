@@ -1207,6 +1207,10 @@ async function loadScripts(){
           .catch(() => alert('Could not copy the Script ID.'));
       });
 
+      addMenuAction(
+        s.enabled ? 'Disable Script' : 'Enable Script',
+        () => setScriptEnabled(s.id, s.name, !s.enabled)
+      );
       addMenuAction('Versions', () => showVersions(s.id,s.name));
       addMenuAction('Replace Source', () => replaceScriptSource(s.id));
       addMenuAction('Delete Script', () => deleteScript(s.id,s.name), true);
@@ -1437,6 +1441,26 @@ async function showVersions(id,name) {
 async function uploadScript(){const name=$('scriptName').value.trim();const status=$('uploadStatus');if(!name||!selectedSource){status.textContent='Choose a Lua file and enter a script name first.';return}if(!token()){location.href=API+'/auth/discord';return}status.textContent='Uploading and protecting source…';try{const d=await api('/upload',{method:'POST',body:JSON.stringify({name,source:selectedSource,access:$('scriptAccess').value})});status.textContent=`Upload successful · Script ID: ${d.id}`;$('scriptName').value='';$('luaFile').value='';$('fileName').textContent='No file selected';selectedSource='';await loadScripts();await loadOverview()}catch(e){status.textContent='Upload failed: '+e.message}}
 $('luaFile').addEventListener('change',async()=>{const f=$('luaFile').files[0];if(!f)return;try{selectedSource=await f.text();$('fileName').textContent=f.name;$('scriptName').value=f.name.replace(/\.lua$/i,'');$('uploadStatus').textContent='Lua source loaded and ready.'}catch(e){selectedSource='';$('uploadStatus').textContent='Could not read file.'}});
 async function replaceScriptSource(id){const picker=document.createElement('input');picker.type='file';picker.accept='.lua,.txt';picker.onchange=async()=>{const f=picker.files[0];if(!f)return;try{const source=await f.text();if(!confirm('Replace this script source? LUNEX will save a backup of the current version first.'))return;await api('/my-scripts/'+encodeURIComponent(id),{method:'POST',body:JSON.stringify({source})});alert('Source replaced. Previous version backed up.');loadScripts();loadOverview()}catch(e){alert('Could not replace source: '+e.message)}};picker.click()}
+async function setScriptEnabled(id, name, enabled) {
+  const action = enabled ? 'enable' : 'disable';
+
+  if (!confirm(`${action.charAt(0).toUpperCase() + action.slice(1)} "${name}"?`)) {
+    return;
+  }
+
+  try {
+    await api('/my-scripts/' + encodeURIComponent(id) + '/status', {
+      method: 'POST',
+      body: JSON.stringify({ enabled })
+    });
+
+    await loadScripts();
+    await loadOverview();
+  } catch (e) {
+    alert(`Could not ${action} script: ` + e.message);
+  }
+}
+
 async function deleteScript(id,name){if(!confirm(`Permanently delete "${name}"? This also deletes its saved version history.`))return;try{await api('/my-scripts/'+encodeURIComponent(id),{method:'DELETE'});await loadScripts();await loadOverview()}catch(e){alert('Delete failed: '+e.message)}}
 async function loadActivity(){const box=$('activityList');box.replaceChildren(node('div','empty','Loading activity…'));try{const d=await api('/dashboard/activity');box.replaceChildren();if(!d.events.length)box.append(node('div','empty','No activity recorded yet.'));else d.events.forEach(a=>box.append(activityElement(a)))}catch(e){box.replaceChildren(node('div','empty',e.message))}}
 async function loadTickets(){const box=$('ticketList');box.replaceChildren(node('div','empty','Loading tickets…'));try{const d=await api('/support/tickets');box.replaceChildren();if(!d.tickets.length){box.append(node('div','empty','No support tickets are available yet.'));return}d.tickets.forEach(t=>{const el=node('div','ticket');const head=node('div','tickethead');head.append(node('strong','',t.subject),node('span','pill '+(t.status==='open'?'ok':'red'),cap(t.status)));el.append(head,node('small','muted',`Ticket ${t.id} · ${t.visibility==='public'?'Public':'Private'} · ${t.ownerId===currentUser?.id?'Your ticket':'LUNEX member'} · ${fmt(t.created_at)}`));const actions=node('div','itemactions');const view=node('button','secondary','View conversation');view.onclick=()=>openTicket(t.id);actions.append(view);el.append(actions);box.append(el)})}catch(e){box.replaceChildren(node('div','empty',e.message))}}
