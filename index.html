@@ -353,6 +353,303 @@ footer {border-color:#ffffff12}
   *,*:before,*:after {scroll-behavior:auto!important;transition:none!important}
 }
 
+
+
+/* LUNEX NEXUS 3D LAUNCH REDESIGN V2 */
+.hero {
+  isolation: isolate;
+}
+
+.hero-grid > div:first-child {
+  position: relative;
+  z-index: 2;
+}
+
+.orbit {
+  background: radial-gradient(ellipse, #ff405b12, transparent 68%);
+  border-color: #ff647b66;
+  box-shadow: 0 0 110px #ff284526, inset 0 0 100px #ff28451a;
+}
+
+.orbit:before {
+  border-width: 2px;
+  border-color: #ff687d66;
+}
+
+.orbit:after {
+  border-color: #ff9aa544;
+  box-shadow: 0 0 35px #ff405b25;
+}
+
+.core {
+  position: relative;
+  backdrop-filter: blur(18px);
+  border-color: #ff8c9b66;
+  box-shadow:
+    0 55px 110px #000d,
+    0 0 95px #ff405b35,
+    inset 0 2px 2px #ffffff45,
+    inset 0 -30px 55px #0008;
+}
+
+.core-icon {
+  position: relative;
+  isolation: isolate;
+  border-radius: 21px;
+  transform: translateZ(38px) rotate(-7deg);
+  box-shadow:
+    0 19px 38px #ff284566,
+    0 9px 0 #640d25,
+    inset 0 2px 5px #ffffffa0,
+    inset 0 -8px 15px #6e092b88;
+}
+
+.core-icon:before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid #ff9aa866;
+  border-radius: 26px;
+  box-shadow: 0 0 25px #ff405b35, inset 0 0 20px #ff405b20;
+  pointer-events: none;
+}
+
+.core-icon:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #ffffff35;
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.core h3 {
+  transform: translateZ(22px);
+  text-shadow: 0 4px 24px #ff405b55;
+}
+
+.core p,
+.core-top,
+.core-bottom,
+.scan {
+  transform: translateZ(15px);
+}
+
+.float-chip {
+  border-color: #ff829555;
+  box-shadow: 0 22px 50px #000c, 0 0 25px #ff405b20, inset 0 1px #ffffff35;
+}
+
+.hero .actions .btn:first-child {
+  box-shadow: 0 10px 0 #650d24, 0 20px 45px #ff284555, inset 0 1px 2px #ffffff90;
+}
+
+.hero .actions .btn:first-child:hover {
+  filter: brightness(1.12);
+}
+
+@media (max-width: 620px) {
+  .core {
+    box-shadow: 0 35px 65px #000d, 0 0 55px #ff405b25, inset 0 1px 1px #ffffff35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core,
+  .orbit,
+  .float-chip {
+    animation: none !important;
+  }
+}
+
+
+
+/* LUNEX NEXUS 3D LAUNCH REDESIGN V3 */
+.section {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-head h2 {
+  text-shadow: 0 5px 30px #ff405b22;
+}
+
+.workflow .step,
+.pricing .plan {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(145deg, #1b1c27f2, #0b0c12f5);
+  border: 1px solid #ffffff18;
+  box-shadow:
+    0 22px 48px #0008,
+    inset 0 1px 1px #ffffff18,
+    inset 0 -20px 35px #0005;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.workflow .step:before,
+.pricing .plan:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, #ffffff0c, transparent 42%);
+  z-index: -1;
+}
+
+.workflow .step:hover,
+.pricing .plan:hover {
+  transform: translateY(-7px);
+  border-color: #ff536277;
+  box-shadow:
+    0 30px 65px #000b,
+    0 0 30px #ff405b18,
+    inset 0 1px 1px #ffffff25;
+}
+
+.pricing .plan.featured {
+  border-color: #ff536299;
+  box-shadow:
+    0 25px 60px #000a,
+    0 0 45px #ff405b22,
+    inset 0 1px 1px #ffffff30;
+}
+
+.pricing .plan.featured:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff7185, transparent);
+  box-shadow: 0 0 18px #ff405b;
+}
+
+.plan .price {
+  text-shadow: 0 0 24px #ff405b35;
+}
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #ff536255;
+  background:
+    radial-gradient(ellipse at 50% 0%, #ff405b25, transparent 65%),
+    linear-gradient(145deg, #19121b, #0b0c12 75%);
+  box-shadow:
+    0 30px 80px #0009,
+    0 0 55px #ff405b18,
+    inset 0 1px 1px #ffffff20;
+}
+
+.cta:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 25%, #ffffff08 50%, transparent 75%);
+}
+
+footer {
+  border-top: 1px solid #ffffff12;
+  background: #08090dcc;
+}
+
+@media (max-width: 620px) {
+  .workflow .step:hover,
+  .pricing .plan:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow .step,
+  .pricing .plan {
+    transition: none;
+  }
+}
+
+
+
+/* LUNEX NEXUS 3D LAUNCH REDESIGN V4 */
+nav {
+  background: linear-gradient(180deg, #090a10ed, #090a10b8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo img {
+  filter: drop-shadow(0 0 14px #ff405b55);
+}
+
+.links a {
+  transition: color .2s ease, text-shadow .2s ease;
+}
+
+.links a:hover {
+  color: #ff8292;
+  text-shadow: 0 0 18px #ff405b66;
+}
+
+.btn {
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+a:focus-visible {
+  outline: 2px solid #ff7185;
+  outline-offset: 4px;
+}
+
+.section {
+  scroll-margin-top: 85px;
+}
+
+@media (max-width: 620px) {
+  .hero {
+    padding-top: 45px;
+  }
+
+  .hero-grid {
+    gap: 28px;
+  }
+
+  .visual {
+    min-height: 390px;
+    transform: scale(.94);
+    transform-origin: top center;
+  }
+
+  .section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .links a {
+    transition: none;
+  }
+}
+
 </style>
 <script>
 (function(){
