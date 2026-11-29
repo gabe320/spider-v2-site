@@ -649,6 +649,164 @@ body.pro-tier .pro-membership-banner {
   }
 }
 
+
+/* LUNEX PREMIUM 3D THEME V1 */
+body.premium-tier {
+  --bg:#080610;
+  --panel:#151020;
+  --panel2:#211832;
+  --line:#684a91;
+  --red:#c58cff;
+  --red2:#7138b5;
+  --muted:#b9abc9;
+  --text:#fbf7ff;
+  --shadow:0 24px 70px #000b;
+  background:
+    radial-gradient(ellipse at 50% -18%,#873ee966,transparent 48%),
+    radial-gradient(ellipse at 100% 45%,#54268a55,transparent 38%),
+    radial-gradient(ellipse at 0% 90%,#34205a44,transparent 38%),
+    #080610;
+}
+body.premium-tier .topbar {
+  background:linear-gradient(120deg,#211331f2,#090710f2);
+  border-bottom:1px solid #c58cff55;
+  box-shadow:0 14px 45px #000b,0 1px 0 #ffffff18 inset;
+}
+body.premium-tier .brand img {
+  filter:drop-shadow(0 0 10px #b66cffaa) drop-shadow(0 0 24px #7138b577);
+}
+body.premium-tier .nav {
+  border-color:#a66be344;
+  background:linear-gradient(145deg,#ffffff0c,#6f3ca515);
+  box-shadow:inset 0 1px #ffffff12,0 8px 24px #0006;
+}
+body.premium-tier .nav button.active {
+  color:#fff;
+  border-color:#c58cff;
+  background:linear-gradient(145deg,#8545bd,#422064 65%,#241333);
+  box-shadow:inset 0 1px #ffffff55,0 5px 22px #a855f755;
+}
+body.premium-tier .eyebrow,
+body.premium-tier .plan {
+  color:#d6adff;
+  text-shadow:0 0 18px #a855f788;
+}
+body.premium-tier .card {
+  background:linear-gradient(145deg,#2b1d3d 0%,#181124 48%,#0d0a15 100%);
+  border:1px solid #a66be355;
+  border-top-color:#ead7ff66;
+  box-shadow:0 24px 55px #0009,0 0 25px #8b45c51c,inset 0 1px #ffffff18;
+}
+body.premium-tier .card:hover {
+  border-color:#d1a2ff;
+  box-shadow:0 30px 65px #000b,0 0 32px #a855f733,inset 0 1px #ffffff25;
+}
+body.premium-tier .statcard {
+  background:linear-gradient(145deg,#392650,#21152f 58%,#100b19);
+}
+body.premium-tier .statcard:after {
+  background:#c58cff20;
+  box-shadow:0 0 45px #a855f744;
+}
+body.premium-tier .action {
+  border:1px solid #e0c0ff;
+  background:linear-gradient(135deg,#c58cff,#8545bd 52%,#54247f);
+  color:#fff;
+  box-shadow:inset 0 1px #ffffff77,0 8px 25px #8b45c566,0 2px 0 #35164f;
+}
+body.premium-tier .action:hover {
+  filter:brightness(1.13);
+  box-shadow:inset 0 1px #ffffff88,0 12px 30px #a855f777;
+}
+body.premium-tier .secondary {
+  border-color:#8059a8;
+  background:linear-gradient(145deg,#332344,#171020);
+  box-shadow:inset 0 1px #ffffff18,0 6px 18px #0006;
+}
+body.premium-tier .field {
+  border-color:#69458b;
+  background:linear-gradient(145deg,#100b18,#1d1428);
+}
+body.premium-tier .field:focus {
+  border-color:#d0a0ff;
+  box-shadow:0 0 0 3px #a855f733,0 0 20px #a855f722;
+}
+body.premium-tier .pill {
+  border-color:#865db0;
+  background:linear-gradient(135deg,#38234d,#21152e);
+  color:#ead8ff;
+}
+body.premium-tier .progress span {
+  background:linear-gradient(90deg,#7436ad,#c58cff,#f0dcff);
+  box-shadow:0 0 14px #c58cff99;
+}
+.premium-membership-banner {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:0 0 26px;
+  padding:clamp(24px,4vw,38px);
+  border:1px solid #d2a7ff88;
+  border-top-color:#f0dcff;
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 85% 10%,#c58cff55,transparent 42%),
+    linear-gradient(125deg,#38204f,#1b102b 52%,#100a19);
+  box-shadow:0 25px 65px #000a,0 0 35px #8b45c544,inset 0 1px #ffffff44,inset 0 -2px #0008;
+}
+.premium-membership-banner:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(115deg,#ffffff18,transparent 32%,transparent 70%,#d9b5ff12);
+  pointer-events:none;
+}
+.premium-membership-banner h2 {
+  margin:8px 0;
+  color:#fff;
+  font-size:clamp(25px,4vw,36px);
+  letter-spacing:-.04em;
+  text-shadow:0 4px 22px #c58cff77;
+}
+.premium-membership-banner p {
+  max-width:650px;
+  color:#d6c5e8;
+}
+.premium-kicker {
+  color:#e0c2ff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.22em;
+}
+.premium-tag {
+  display:inline-flex;
+  margin-top:8px;
+  padding:8px 12px;
+  border:1px solid #d4b2f6aa;
+  border-radius:99px;
+  background:linear-gradient(135deg,#7542a0,#3b2256);
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+  box-shadow:inset 0 1px #ffffff44,0 5px 16px #0005;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.premium-tier .card,
+  body.premium-tier .action,
+  body.premium-tier .secondary {
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,filter .25s ease;
+  }
+  body.premium-tier .premium-membership-banner {
+    animation:lunexPremiumRise .55s ease both;
+  }
+  @keyframes lunexPremiumRise {
+    from {opacity:0;transform:translateY(12px) scale(.99)}
+    to {opacity:1;transform:translateY(0) scale(1)}
+  }
+}
+
 </style>
 <style id="lunex-premium-obfuscator">
 #obfuscator{--obf-panel:#10121b;--obf-line:#292d3d;--obf-muted:#9298aa}
@@ -1119,26 +1277,46 @@ async function loadMe(){if(!token()){location.href=API+'/auth/discord';return}tr
 
 function applyTierTheme(plan) {
   const tier = String(plan || "standard").toLowerCase();
-  document.body.classList.toggle("pro-tier", tier === "pro");
 
-  let banner = document.getElementById("proMembershipBanner");
+  document.body.classList.toggle("pro-tier", tier === "pro");
+  document.body.classList.toggle("premium-tier", tier === "premium");
+
+  let proBanner = document.getElementById("proMembershipBanner");
+  let premiumBanner = document.getElementById("premiumMembershipBanner");
+  const overview = document.getElementById("overview");
 
   if (tier === "pro") {
-    if (!banner) {
-      banner = document.createElement("div");
-      banner.id = "proMembershipBanner";
-      banner.className = "pro-membership-banner";
-      banner.innerHTML = `
+    if (!proBanner) {
+      proBanner = document.createElement("div");
+      proBanner.id = "proMembershipBanner";
+      proBanner.className = "pro-membership-banner";
+      proBanner.innerHTML = `
         <div class="pro-kicker">LUNEX PRO MEMBERSHIP</div>
         <h2>Welcome to Pro.</h2>
         <p>Your upgraded LUNEX workspace is ready. Enjoy your Pro membership benefits.</p>
         <span class="pro-tag">✦ PRO MEMBER · 20 SCRIPT UPLOADS</span>
       `;
-      const overview = document.getElementById("overview");
-      if (overview) overview.insertBefore(banner, overview.firstChild);
+      if (overview) overview.insertBefore(proBanner, overview.firstChild);
     }
-  } else if (banner) {
-    banner.remove();
+  } else if (proBanner) {
+    proBanner.remove();
+  }
+
+  if (tier === "premium") {
+    if (!premiumBanner) {
+      premiumBanner = document.createElement("div");
+      premiumBanner.id = "premiumMembershipBanner";
+      premiumBanner.className = "premium-membership-banner";
+      premiumBanner.innerHTML = `
+        <div class="premium-kicker">LUNEX ELITE ACCESS</div>
+        <h2>Welcome to Premium.</h2>
+        <p>Your elevated workspace is active. Advanced tools, exclusive features and the Premium experience await.</p>
+        <span class="premium-tag">✦ PREMIUM MEMBER · UNLIMITED SCRIPT UPLOADS</span>
+      `;
+      if (overview) overview.insertBefore(premiumBanner, overview.firstChild);
+    }
+  } else if (premiumBanner) {
+    premiumBanner.remove();
   }
 }
 
