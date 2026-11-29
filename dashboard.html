@@ -1102,6 +1102,162 @@ a:focus-visible {
   }
 }
 
+
+/* LUNEX PREMIUM SIDEBAR V2 */
+:root {
+  --bg: #07070c;
+  --panel: rgba(17,19,30,.94);
+  --line: rgba(255,75,100,.18);
+}
+
+@media (min-width: 901px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0,1fr);
+    align-items: start;
+  }
+
+  .topbar {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100vh;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 30px 18px;
+    gap: 30px;
+    border-bottom: 0;
+    border-right: 1px solid rgba(255,75,100,.2);
+    background: linear-gradient(180deg,#11111c,#090910);
+  }
+
+  .brand {
+    justify-content: center;
+    min-height: 55px;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: visible;
+    gap: 8px;
+  }
+
+  .nav button {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: .2s ease;
+  }
+
+  .nav button.active {
+    background: linear-gradient(110deg,rgba(255,55,82,.24),rgba(120,20,50,.12));
+    border-color: rgba(255,75,100,.42);
+    box-shadow: inset 3px 0 #ff5368, 0 8px 25px #0005;
+  }
+
+  .right {
+    margin-top: auto;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255,255,255,.025);
+    overflow-wrap: anywhere;
+  }
+
+  .layout {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 42px clamp(22px,4vw,65px) 75px;
+  }
+}
+
+.hero {
+  padding: 25px;
+  border: 1px solid rgba(255,75,100,.16);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(255,55,82,.13),transparent 48%),
+    linear-gradient(130deg,rgba(25,22,37,.96),rgba(12,13,22,.94));
+  box-shadow: 0 18px 50px #0005;
+}
+
+.statcard {
+  min-height: 145px;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(255,65,90,.13),transparent 55%),
+    linear-gradient(145deg,#191a29,#0c0e17);
+  border-color: rgba(255,85,110,.2);
+  box-shadow: 0 15px 35px #0005, inset 0 1px rgba(255,255,255,.035);
+}
+
+.card {
+  backdrop-filter: blur(14px);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  border-color: rgba(255,85,110,.32);
+  box-shadow: 0 22px 55px #0007;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    display: block;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 76px;
+    position: sticky;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 18px;
+    gap: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .nav button {
+    width: auto;
+    text-align: center;
+    flex: 0 0 auto;
+  }
+
+  .right {
+    margin-top: 0;
+  }
+
+  .layout {
+    width: 100%;
+    padding: 24px 16px 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .nav button {
+    transition: none;
+  }
+}
+/* END LUNEX PREMIUM SIDEBAR V2 */
+
 </style>
 <style id="lunex-premium-obfuscator">
 #obfuscator{--obf-panel:#10121b;--obf-line:#292d3d;--obf-muted:#9298aa}
