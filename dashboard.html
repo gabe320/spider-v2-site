@@ -808,6 +808,38 @@ body.premium-tier .progress span {
   }
 }
 
+
+/* LUNEX PREMIUM PROFILE CROWN */
+.premium-profile-avatar {
+  position:relative;
+  display:inline-flex;
+  flex:0 0 64px;
+  margin-top:13px;
+}
+.premium-profile-avatar img {
+  border:2px solid #9b65cf;
+  box-shadow:0 0 0 3px #7138b533,0 0 22px #a855f755;
+}
+.premium-profile-crown {
+  display:none;
+  position:absolute;
+  z-index:2;
+  top:-21px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:29px;
+  line-height:1;
+  font-weight:900;
+  background:linear-gradient(180deg,#fff7d6 0%,#e7c5ff 30%,#a96ce0 65%,#63328d 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 9px #bd83ff);
+}
+body.premium-tier .premium-profile-crown {
+  display:block;
+}
+
 </style>
 <style id="lunex-premium-obfuscator">
 #obfuscator{--obf-panel:#10121b;--obf-line:#292d3d;--obf-muted:#9298aa}
@@ -1019,7 +1051,10 @@ body.premium-tier .progress span {
 <section id="keys" class="page"><div class="hero"><div><div class="eyebrow">Account membership</div><h1>Membership</h1><p class="muted">Redeem a LUNEX membership key issued through the Discord bot.</p></div></div><div class="card"><h2>Redeem membership key</h2><label class="fieldlabel" for="redeemKey">KEY</label><input class="field" id="redeemKey" placeholder="LUNEX-XXXX-XXXX-XXXX"><button class="action" onclick="redeemMembership()">Redeem key</button><p class="status" id="redeemStatus">Your request will be verified by the LUNEX server.</p></div><div class="card"><h2>Your current plan</h2><div class="plan" id="membershipPlan">Standard</div><p class="muted" id="membershipExpiry">No paid membership active</p></div></section>
 <section id="activity" class="page"><div class="hero"><div><div class="eyebrow">Account audit trail</div><h1>Activity log</h1><p class="muted">Recent script and support actions recorded for your account.</p></div><button class="secondary" onclick="loadActivity()">↻ Refresh</button></div><div class="card"><div id="activityList" class="list"><div class="empty">Loading activity…</div></div></div></section>
 <section id="support" class="page"><div class="hero"><div><div class="eyebrow">We're here to help</div><h1>Support center</h1><p class="muted">Create a support ticket and track its status from your dashboard.</p></div></div><div class="card"><h2>Open a ticket</h2><label class="fieldlabel" for="ticketSubject">SUBJECT</label><input class="field" id="ticketSubject" maxlength="100" placeholder="What do you need help with?"><label class="fieldlabel" for="ticketVisibility">TICKET VISIBILITY</label><select class="field" id="ticketVisibility"><option value="private">Private — only you and support staff</option><option value="public">Public — visible to logged-in LUNEX members</option></select><p class="status">Public tickets can be viewed and replied to by any logged-in LUNEX member. Private tickets stay between you and support staff.</p><label class="fieldlabel" for="ticketMessage">MESSAGE</label><textarea class="field" id="ticketMessage" rows="5" maxlength="3000" placeholder="Describe the issue (at least 10 characters)…"></textarea><button class="action" onclick="createTicket()">Submit ticket</button><p class="status" id="ticketStatus"></p></div><div class="card"><div class="sectionhead" style="margin-top:0"><h2>Your tickets</h2><button class="secondary" onclick="loadTickets()">↻ Refresh</button></div><div id="ticketList" class="list"><div class="empty">Loading tickets…</div></div></div></section>
-<section id="profile" class="page"><div class="hero"><div><div class="eyebrow">Identity & account</div><h1>Profile</h1><p class="muted">Your connected Discord account and membership details.</p></div></div><div class="card"><div style="display:flex;align-items:center;gap:15px"><img id="profileAvatar" class="avatar" style="width:64px;height:64px" alt=""><div><h2 id="profileName">Discord account</h2><p class="muted" id="profileId">Sign in to view account details.</p></div></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><p class="muted">Membership</p><div class="plan" id="profilePlan">Standard</div><p class="status" id="profileExpiry"></p></div></section>
+<section id="profile" class="page"><div class="hero"><div><div class="eyebrow">Identity & account</div><h1>Profile</h1><p class="muted">Your connected Discord account and membership details.</p></div></div><div class="card"><div style="display:flex;align-items:center;gap:15px"><div class="premium-profile-avatar">
+  <img id="profileAvatar" class="avatar" style="width:64px;height:64px" alt="">
+  <span class="premium-profile-crown" aria-label="Premium crown">♛</span>
+</div><div><h2 id="profileName">Discord account</h2><p class="muted" id="profileId">Sign in to view account details.</p></div></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><p class="muted">Membership</p><div class="plan" id="profilePlan">Standard</div><p class="status" id="profileExpiry"></p></div></section>
 <section id="settings" class="page"><div class="hero"><div><div class="eyebrow">Preferences & security</div><h1>Settings</h1><p class="muted">Manage your dashboard session and account access.</p></div></div><div class="card"><h2>Session</h2><p class="muted">Your dashboard uses a signed Discord login token stored in this browser.</p><button class="action danger" onclick="logout()">Sign out of LUNEX</button><p class="status" id="settingsStatus"></p></div>
 <div class="card" id="ownerMaintenanceCard" style="display:none">
   <h2>Website maintenance</h2>
