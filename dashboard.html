@@ -1090,6 +1090,7 @@ id="apiStatus">Checking API…</span></div></section>
 <div class="grid">
   <div class="card statcard"><div class="statlabel">PRO USERS</div><div class="statnum" id="adminProUsers">—</div><div class="statfoot">Active Pro memberships</div></div>
   <div class="card statcard"><div class="statlabel">PREMIUM USERS</div><div class="statnum" id="adminPremiumUsers">—</div><div class="statfoot">Active Premium memberships</div></div>
+  <div class="card statcard"><div class="statlabel">BOT SERVERS</div><div class="statnum" id="adminBotServers">—</div><div class="statfoot">Discord servers the bot is in</div></div>
   <div class="card statcard"><div class="statlabel">TOTAL SCRIPTS</div><div class="statnum" id="adminTotalScripts">—</div><div class="statfoot">Across the platform</div></div>
   <div class="card statcard"><div class="statlabel">ACTIVE KEYS</div><div class="statnum" id="adminActiveKeys">—</div><div class="statfoot">Redeemed and unexpired</div></div>
   <div class="card statcard"><div class="statlabel">ENABLED SCRIPTS</div><div class="statnum" id="adminEnabledScripts">—</div><div class="statfoot">Currently enabled</div></div>
@@ -1270,6 +1271,7 @@ async function loadAdminOverview(){
     const data = await api('/admin/overview');
     $('adminProUsers').textContent = data.proUsers ?? 0;
     $('adminPremiumUsers').textContent = data.premiumUsers ?? 0;
+    $('adminBotServers').textContent = data.botServers ?? 0;
     $('adminTotalScripts').textContent = data.totalScripts ?? 0;
     $('adminActiveKeys').textContent = data.activeKeys ?? 0;
     $('adminEnabledScripts').textContent = data.enabledScripts ?? 0;
@@ -1994,7 +1996,6 @@ document.getElementById('obfDownload').addEventListener('click', function() {
 
 
 
-\n
 
 
 
@@ -2002,7 +2003,6 @@ document.getElementById('obfDownload').addEventListener('click', function() {
 
 
 
-\n
 <style id="LUNEX-MENU-FLOW-REPAIR">
 #scripts > .card {
   overflow: visible !important;
