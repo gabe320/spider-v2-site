@@ -1807,6 +1807,7 @@ a:focus-visible {
   <span class="lunex-brand-mark">L</span>
   <span class="lunex-brand-name">LUNEX PROTECT</span>
 </a>
+
 <nav class="nav" id="nav">
 <button class="active" data-page="overview" onclick="showPage('overview')">Overview</button>
 <button data-page="scripts" onclick="showPage('scripts')">Scripts</button>
@@ -1817,10 +1818,11 @@ a:focus-visible {
 <button data-page="support" onclick="showPage('support')">Support</button>
 <button data-page="settings" onclick="showPage('settings')">Settings</button>
 <button id="adminNav" data-page="admin" onclick="showPage('admin')" style="display:none">Admin</button>
+
 </nav>
 <div class="right"><img id="avatar" class="avatar hidden" alt="Discord avatar"><span id="userLabel" class="muted" style="font-size:12px">Not connected</span></div></header>
 <main class="layout">
-<section id="overview" class="page active"><div class="hero"><div><div class="eyebrow">Secure Lua operations</div><h1>Welcome back<span style="color:var(--red)">.</span></h1><p class="muted">Your LUNEX PROTECT command center and live account overview.</p></div><button class="action" onclick="showPage('scripts')">＋ Manage scripts</button></div>
+<section id="overview" class="page active lunex-overview"><div class="hero"><div><div class="eyebrow">Secure Lua operations</div><h1>Welcome back<span style="color:var(--red)">.</span></h1><p class="muted">Your LUNEX PROTECT command center and live account overview.</p></div><button class="action" onclick="showPage('scripts')">＋ Manage scripts</button></div>
 <div class="grid"><div class="card statcard"><div class="statlabel">TOTAL SCRIPTS</div><div class="statnum" id="statScripts">—</div><div class="statfoot" id="statEnabled">Enabled scripts</div></div><div class="card statcard"><div class="statlabel">ACTIVE KEYS</div><div class="statnum" id="statKeys">—</div><div class="statfoot">Across your scripts</div></div><div class="card statcard"><div class="statlabel">WHITELISTED USERS</div><div class="statnum" id="statUsers">—</div><div class="statfoot" id="statRoles">0 role grants</div></div><div class="card statcard"><div class="statlabel">ACCOUNT STATUS</div><div class="statnum" id="statPlan" style="font-size:25px">Standard</div><div class="statfoot" id="statExpiry">Free membership</div></div></div>
 <div class="split"><div class="card"><div class="sectionhead" style="margin-top:0"><h2>Recent security activity</h2><button class="secondary" onclick="showPage('activity')">View all</button></div><div id="recentActivity" class="list"><div class="empty">Sign in to load your activity.</div></div></div><div class="card"><h2>Membership usage</h2><div class="plan" id="planName">Standard</div><p class="muted" id="planDescription">10 script uploads included</p><div class="progress"><span id="uploadProgress"></span></div><p class="status" id="uploadUsage">0 / 10 uploads used</p><div class="quick"><button class="action" onclick="showPage('keys')">Redeem membership</button><button class="secondary" onclick="showPage('support')">Get support</button></div></div></div></section>
 <section id="scripts" class="page"><div class="hero"><div><div class="eyebrow">Deployment library</div><h1>Script management</h1><p class="muted">Upload, replace, restore and manage your protected Lua scripts.</p></div><button class="secondary" onclick="loadScripts()">↻ Refresh</button></div>
@@ -3218,6 +3220,167 @@ select.field {
 }
 
 /* END LUNEX FULL DASHBOARD PREMIUM 3D V3 */
+
+
+
+
+
+
+
+
+
+
+
+/* LUNEX CLEAN STRUCTURAL REDESIGN V3 */
+
+body > .shell {
+  display: grid !important;
+  grid-template-columns: 250px minmax(0,1fr);
+  align-items: start;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 75% 0%,rgba(165,24,49,.13),transparent 36%),#09090d;
+}
+
+body > .shell > .topbar {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  min-height: 100vh;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 22px;
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.09);
+  border-radius: 0;
+  background: linear-gradient(180deg,#17131b,#0c0b10 65%,#09090d);
+  box-shadow: 12px 0 45px rgba(0,0,0,.28);
+  z-index: 50;
+}
+
+body > .shell > .topbar > .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 5px 23px;
+  margin: 0;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+body > .shell > .topbar .nav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body > .shell > .topbar .nav button {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 13px;
+  text-align: left;
+  white-space: normal;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: #aaa5b2;
+  font-size: 13px;
+  font-weight: 750;
+  background: transparent;
+}
+
+body > .shell > .topbar .nav button.active {
+  color: white;
+  border-color: rgba(255,77,99,.25);
+  background: linear-gradient(100deg,rgba(255,58,83,.19),rgba(255,58,83,.045));
+  box-shadow: inset 3px 0 #ff4b61,0 7px 20px rgba(0,0,0,.18);
+}
+
+body > .shell > .topbar .nav button:hover {
+  color: white;
+  transform: translateX(3px);
+  background: rgba(255,255,255,.045);
+}
+
+body > .shell > .topbar > .right {
+  margin-top: auto;
+  padding: 15px 8px 5px;
+  border-top: 1px solid rgba(255,255,255,.09);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body > .shell > main.layout {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 1500px;
+  min-width: 0;
+  margin: 0;
+  padding: 42px clamp(18px,4vw,58px) 75px;
+}
+
+@media(max-width:900px) {
+  body > .shell { display: block !important; }
+  body > .shell > .topbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 12px 14px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  body > .shell > .topbar > .brand {
+    width: 100%;
+    padding: 0 4px 11px;
+  }
+  body > .shell > .topbar .nav {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  body > .shell > .topbar .nav button {
+    width: auto;
+    min-height: 39px;
+    flex: 0 0 auto;
+    padding: 0 11px;
+  }
+  body > .shell > .topbar > .right {
+    margin: 0 0 0 auto;
+    padding: 5px 0;
+    border: 0;
+  }
+  body > .shell > main.layout { padding: 24px 17px 55px; }
+}
+
+@media(max-width:520px) {
+  body > .shell > .topbar .nav button {
+    font-size: 11px;
+    padding: 0 9px;
+  }
+}
+
+/* END LUNEX CLEAN STRUCTURAL REDESIGN V3 */
 
 </style>
 
