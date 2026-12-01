@@ -2958,6 +2958,267 @@ document.getElementById('obfDownload').addEventListener('click', function() {
     width: 100% !important;
   }
 }
+
+
+/* LUNEX FULL DASHBOARD PREMIUM 3D V3 */
+
+:root {
+  --lunex-red: #ff465b;
+  --lunex-red-dark: #a9152b;
+  --lunex-panel: #17151d;
+  --lunex-panel-light: #211c27;
+  --lunex-edge: rgba(255,255,255,.09);
+  --lunex-shadow: 0 18px 45px rgba(0,0,0,.42);
+}
+
+/* Main dashboard background */
+body {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(180,25,48,.13), transparent 38%),
+    radial-gradient(ellipse at 90% 80%, rgba(100,25,40,.10), transparent 42%),
+    #09090d !important;
+}
+
+/* Sidebar / navigation shell */
+.nav {
+  background:
+    linear-gradient(145deg, rgba(36,29,39,.98), rgba(13,12,17,.99)) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  box-shadow:
+    12px 0 35px rgba(0,0,0,.35),
+    inset -1px 0 rgba(255,255,255,.04),
+    inset 0 1px rgba(255,255,255,.07) !important;
+  backdrop-filter: blur(22px);
+}
+
+.nav a,
+.nav button,
+.nav [role="button"] {
+  transition:
+    transform .22s ease,
+    background .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease !important;
+}
+
+.nav a:hover,
+.nav button:hover,
+.nav [role="button"]:hover {
+  transform: translateX(3px);
+  background: linear-gradient(110deg, rgba(255,65,88,.16), rgba(255,255,255,.035)) !important;
+  box-shadow: inset 3px 0 0 var(--lunex-red), 0 5px 16px rgba(0,0,0,.22);
+}
+
+/* Main content depth */
+.layout {
+  position: relative;
+}
+
+.page {
+  animation: lunexPageIn .35s ease both;
+}
+
+@keyframes lunexPageIn {
+  from { opacity: .55; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page headings */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 25px !important;
+  border: 1px solid rgba(255,255,255,.09) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255,65,88,.16), transparent 48%),
+    linear-gradient(145deg, #211b25, #121117 72%) !important;
+  box-shadow:
+    0 18px 42px rgba(0,0,0,.35),
+    inset 0 1px rgba(255,255,255,.10),
+    inset 0 -1px rgba(0,0,0,.55) !important;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255,255,255,.055), transparent 35%);
+  z-index: -1;
+}
+
+/* Premium 3D cards */
+.card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 19px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255,65,88,.075), transparent 48%),
+    linear-gradient(145deg, #211c26, #15131a 68%, #111015) !important;
+  box-shadow:
+    0 15px 34px rgba(0,0,0,.36),
+    inset 0 1px rgba(255,255,255,.085),
+    inset 0 -2px rgba(0,0,0,.35) !important;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.045), transparent 36%);
+  z-index: -1;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,75,98,.28) !important;
+  box-shadow:
+    0 21px 42px rgba(0,0,0,.43),
+    0 0 22px rgba(255,55,80,.055),
+    inset 0 1px rgba(255,255,255,.10) !important;
+}
+
+/* Buttons with raised metallic depth */
+.action,
+.secondary,
+button.action,
+button.secondary {
+  position: relative;
+  border-radius: 12px !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+}
+
+.action {
+  background: linear-gradient(145deg, #ff6574 0%, #ed334d 45%, #a9162d 100%) !important;
+  border: 1px solid rgba(255,190,195,.28) !important;
+  box-shadow:
+    0 7px 0 #741326,
+    0 12px 22px rgba(0,0,0,.36),
+    0 0 18px rgba(255,55,80,.13),
+    inset 0 1px rgba(255,255,255,.30) !important;
+}
+
+.action:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.09);
+  box-shadow:
+    0 9px 0 #741326,
+    0 16px 25px rgba(0,0,0,.4),
+    0 0 24px rgba(255,55,80,.22),
+    inset 0 1px rgba(255,255,255,.34) !important;
+}
+
+.action:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #741326, 0 5px 12px rgba(0,0,0,.3) !important;
+}
+
+.secondary {
+  background: linear-gradient(145deg, #302936, #19161f) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow:
+    0 5px 0 #0c0b10,
+    0 9px 18px rgba(0,0,0,.28),
+    inset 0 1px rgba(255,255,255,.10) !important;
+}
+
+.secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,75,98,.35) !important;
+  filter: brightness(1.12);
+}
+
+/* Inputs and text areas */
+.field,
+input.field,
+textarea.field,
+select.field {
+  background: linear-gradient(145deg, #100f15, #1a161f) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 11px !important;
+  box-shadow:
+    inset 0 4px 12px rgba(0,0,0,.34),
+    inset 0 1px rgba(255,255,255,.035),
+    0 1px rgba(255,255,255,.025) !important;
+  transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+
+.field:focus {
+  border-color: rgba(255,75,98,.72) !important;
+  box-shadow:
+    0 0 0 3px rgba(255,65,88,.10),
+    inset 0 4px 12px rgba(0,0,0,.3) !important;
+  outline: none !important;
+}
+
+/* Membership and status elements */
+.plan,
+.pill {
+  border: 1px solid rgba(255,90,110,.24) !important;
+  background: linear-gradient(135deg, rgba(255,65,88,.17), rgba(90,20,38,.16)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 5px 15px rgba(0,0,0,.20);
+}
+
+/* Script rows, lists and section headers */
+.item,
+.list > *,
+.sectionhead {
+  border-color: rgba(255,255,255,.085) !important;
+}
+
+.item {
+  background: linear-gradient(145deg, rgba(35,29,40,.92), rgba(19,17,24,.96)) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.045);
+}
+
+.sectionhead {
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+/* Profile avatar frame */
+.premium-profile-avatar {
+  filter: drop-shadow(0 8px 15px rgba(255,50,75,.20));
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .card,
+  .action,
+  .secondary,
+  .nav a,
+  .nav button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile layout safety */
+@media (max-width: 700px) {
+  .hero {
+    padding: 18px !important;
+    border-radius: 17px !important;
+  }
+
+  .card {
+    border-radius: 15px !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* END LUNEX FULL DASHBOARD PREMIUM 3D V3 */
+
 </style>
 
 </body></html>
