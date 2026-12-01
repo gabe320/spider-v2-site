@@ -1353,6 +1353,453 @@ a:focus-visible {
 #obfuscator .obf-file-copy small{color:#9298aa;font-size:10px}
 #obfuscator .obf-browse{color:#ff8b99;border:1px solid #63303c;padding:8px 11px;border-radius:8px;font-size:11px;font-weight:800;flex-shrink:0}
 
+
+/* LUNEX OBSFUCATOR PREMIUM 3D V2 */
+#obfuscator {
+  --obf-red: #ff5368;
+  --obf-red-light: #ff8796;
+  --obf-border: rgba(255, 83, 104, .20);
+  position: relative;
+  isolation: isolate;
+}
+
+#obfuscator .obf-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(25px, 4vw, 42px);
+  border: 1px solid rgba(255, 83, 104, .28);
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(255, 55, 83, .20), transparent 42%),
+    radial-gradient(ellipse at 10% 100%, rgba(110, 28, 48, .22), transparent 48%),
+    linear-gradient(145deg, #24212a 0%, #15151d 48%, #0c0d13 100%);
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, .38),
+    0 5px 0 rgba(255, 255, 255, .025) inset,
+    0 -5px 18px rgba(0, 0, 0, .35) inset,
+    0 0 30px rgba(255, 55, 83, .055);
+}
+
+#obfuscator .obf-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 34px,
+    rgba(255,255,255,.035) 35px,
+    transparent 36px
+  );
+}
+
+#obfuscator .obf-hero::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -85px;
+  top: -120px;
+  border: 1px solid rgba(255, 83, 104, .22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(255, 83, 104, .025),
+    0 0 0 38px rgba(255, 83, 104, .018);
+  pointer-events: none;
+}
+
+#obfuscator .obf-eyebrow {
+  color: #ff8796;
+  letter-spacing: 2.5px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+#obfuscator .obf-title {
+  margin-top: 12px;
+  color: #fff;
+  font-size: clamp(29px, 5vw, 43px);
+  font-weight: 950;
+  letter-spacing: -1.8px;
+  text-shadow: 0 4px 18px rgba(0,0,0,.65);
+}
+
+#obfuscator .obf-subtitle {
+  max-width: 650px;
+  color: #aeb0bd;
+  line-height: 1.75;
+  font-size: 13px;
+}
+
+#obfuscator .obf-tag,
+#obfuscator .obf-output-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 83, 104, .25);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255,83,104,.13), rgba(20,17,24,.8));
+  color: #ff9aa7;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.05) inset;
+}
+
+#obfuscator .obf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5368;
+  box-shadow: 0 0 10px #ff5368;
+}
+
+#obfuscator .obf-stats {
+  gap: 16px;
+  margin: 20px 0;
+}
+
+#obfuscator .obf-stat {
+  position: relative;
+  overflow: hidden;
+  padding: 21px;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 17px;
+  background:
+    linear-gradient(145deg, rgba(43,43,54,.98), rgba(17,18,26,.98));
+  box-shadow:
+    0 13px 25px rgba(0,0,0,.30),
+    0 2px 0 rgba(255,255,255,.055) inset,
+    0 -3px 10px rgba(0,0,0,.22) inset;
+}
+
+#obfuscator .obf-stat::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,83,104,.55), transparent);
+}
+
+#obfuscator .obf-stat-label {
+  color: #9298aa;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+#obfuscator .obf-stat-value {
+  margin: 9px 0;
+  color: #fff;
+  font-size: 27px;
+  font-weight: 950;
+  text-shadow: 0 3px 12px rgba(0,0,0,.55);
+}
+
+#obfuscator .obf-stat-note {
+  color: #858b9d;
+  font-size: 11px;
+}
+
+#obfuscator .obf-track {
+  overflow: hidden;
+  height: 7px;
+  margin: 12px 0 9px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 20px;
+  background: #090a10;
+  box-shadow: 0 2px 5px rgba(0,0,0,.5) inset;
+}
+
+#obfuscator #obfProgress {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9f1f37, #ff5368, #ff9aa7);
+  box-shadow: 0 0 12px rgba(255,83,104,.5);
+}
+
+#obfuscator .obf-workspace {
+  gap: 18px;
+  align-items: stretch;
+}
+
+#obfuscator .obf-panel {
+  min-width: 0;
+  padding: clamp(17px, 2.5vw, 25px);
+  border: 1px solid rgba(255,255,255,.085);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.045), transparent 55%),
+    linear-gradient(145deg, #20212a, #12131b 65%, #0d0e14);
+  box-shadow:
+    0 19px 38px rgba(0,0,0,.36),
+    0 2px 0 rgba(255,255,255,.06) inset,
+    0 -4px 12px rgba(0,0,0,.3) inset;
+}
+
+#obfuscator .obf-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 17px;
+  margin-bottom: 19px;
+  border-bottom: 1px solid rgba(255,255,255,.075);
+}
+
+#obfuscator .obf-panel-title {
+  margin: 0;
+  color: #f7f7fa;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -.3px;
+}
+
+#obfuscator .obf-panel-caption {
+  margin-top: 5px;
+  color: #9298aa;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#obfuscator .obf-field {
+  margin-bottom: 17px;
+}
+
+#obfuscator .obf-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #b9bbc7;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+#obfuscator .obf-input,
+#obfuscator #obfOutput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #0a0b11, #11121a);
+  color: #e9eaf0;
+  box-shadow:
+    0 5px 13px rgba(0,0,0,.28) inset,
+    0 1px 0 rgba(255,255,255,.035);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#obfuscator input.obf-input {
+  min-height: 44px;
+  padding: 12px 14px;
+}
+
+#obfuscator textarea.obf-input,
+#obfuscator #obfOutput {
+  padding: 16px;
+  resize: vertical;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  tab-size: 2;
+}
+
+#obfuscator #obfSource {
+  min-height: 310px;
+  color: #d9dce8;
+  caret-color: #ff7184;
+}
+
+#obfuscator #obfOutput {
+  min-height: 270px;
+  color: #ffb3bd;
+}
+
+#obfuscator .obf-input:focus,
+#obfuscator #obfOutput:focus {
+  outline: none;
+  border-color: rgba(255,83,104,.7);
+  box-shadow:
+    0 0 0 3px rgba(255,83,104,.10),
+    0 5px 13px rgba(0,0,0,.28) inset;
+}
+
+#obfuscator .obf-input::placeholder,
+#obfuscator #obfOutput::placeholder {
+  color: #626777;
+}
+
+#obfuscator .obf-file-picker {
+  min-height: 66px;
+  border: 1px dashed rgba(255,83,104,.42);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(67,29,43,.48), rgba(13,14,21,.95));
+  box-shadow: 0 5px 15px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.035) inset;
+}
+
+#obfuscator .obf-file-picker:hover {
+  transform: translateY(-1px);
+  border-color: #ff7184;
+  box-shadow: 0 8px 20px rgba(0,0,0,.28), 0 0 17px rgba(255,83,104,.09);
+}
+
+#obfuscator .obf-file-icon {
+  background: linear-gradient(145deg, #713044, #351722);
+  border: 1px solid rgba(255,135,150,.24);
+  box-shadow: 0 4px 10px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.10) inset;
+}
+
+#obfuscator .obf-browse {
+  background: linear-gradient(145deg, #48202d, #24121a);
+  box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.08) inset;
+}
+
+#obfuscator .obf-actions {
+  align-items: center;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+#obfuscator #obfRun {
+  min-height: 44px;
+  padding: 12px 19px;
+  border: 1px solid rgba(255,170,180,.28);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #ff6578 0%, #d72c48 52%, #94172e 100%);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.3);
+  box-shadow:
+    0 7px 0 #681426,
+    0 11px 20px rgba(0,0,0,.38),
+    0 1px 0 rgba(255,255,255,.28) inset,
+    0 -3px 8px rgba(75,0,15,.22) inset;
+  transition: transform .16s, box-shadow .16s, filter .16s;
+}
+
+#obfuscator #obfRun:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow:
+    0 9px 0 #681426,
+    0 15px 24px rgba(0,0,0,.42),
+    0 1px 0 rgba(255,255,255,.3) inset;
+}
+
+#obfuscator #obfRun:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #681426, 0 5px 10px rgba(0,0,0,.3);
+}
+
+#obfuscator .obf-actions .secondary,
+#obfuscator .obf-panel > div .secondary {
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #30313d, #191a23);
+  color: #d7d8e0;
+  box-shadow: 0 4px 0 #0b0c12, 0 7px 13px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.08) inset;
+  transition: transform .16s, filter .16s;
+}
+
+#obfuscator .obf-actions .secondary:hover,
+#obfuscator .obf-panel > div .secondary:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+#obfuscator .obf-notice {
+  margin-top: 18px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255,83,104,.17);
+  border-radius: 11px;
+  background: linear-gradient(120deg, rgba(255,83,104,.075), rgba(10,11,17,.6));
+  color: #a9aab6;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+#obfuscator #obfMessage {
+  min-height: 18px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#obfuscator button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+  filter: grayscale(.4);
+}
+
+@media (max-width: 700px) {
+  #obfuscator .obf-hero {
+    padding: 23px 19px;
+    border-radius: 17px;
+  }
+
+  #obfuscator .obf-stats {
+    gap: 11px;
+  }
+
+  #obfuscator .obf-stat {
+    padding: 15px;
+  }
+
+  #obfuscator .obf-workspace {
+    gap: 13px;
+  }
+
+  #obfuscator .obf-panel {
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  #obfuscator #obfSource {
+    min-height: 240px;
+  }
+
+  #obfuscator #obfOutput {
+    min-height: 210px;
+  }
+
+  #obfuscator .obf-actions {
+    align-items: stretch;
+  }
+
+  #obfuscator .obf-actions > div {
+    width: 100%;
+  }
+
+  #obfuscator .obf-actions > div button {
+    flex: 1;
+  }
+
+  #obfuscator #obfRun {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #obfuscator *,
+  #obfuscator *::before,
+  #obfuscator *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+/* END LUNEX OBSFUCATOR PREMIUM 3D V2 */
+
 </style>
 </head>
 <body><div class="shell">
