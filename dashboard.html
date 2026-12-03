@@ -2907,11 +2907,15 @@ document.getElementById('obfDownload').addEventListener('click', function() {
 }
 
 #scripts #scriptList .script-menu {
-  position: static !important;
+  position: relative !important;
   display: flex !important;
   flex-direction: column !important;
-  align-items: stretch !important;
+  align-items: flex-end !important;
   width: 100% !important;
+}
+
+#scripts #scriptList .script-menu.open {
+  z-index: 10050 !important;
 }
 
 #scripts #scriptList .script-menu-trigger {
@@ -2922,21 +2926,23 @@ document.getElementById('obfDownload').addEventListener('click', function() {
 }
 
 #scripts #scriptList .script-menu-dropdown {
-  position: static !important;
-  inset: auto !important;
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  right: 0 !important;
+  left: auto !important;
+  inset: auto 0 auto auto !important;
   display: none !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-height: none !important;
-  height: auto !important;
-  margin-top: 8px !important;
-  overflow: visible !important;
+  width: min(280px, calc(100vw - 64px)) !important;
+  min-width: 220px !important;
+  max-height: 70vh !important;
+  overflow-y: auto !important;
   padding: 8px !important;
+  margin: 0 !important;
   background: #17131f !important;
-  border: 1px solid #51405f !important;
+  border: 1px solid #76516f !important;
   border-radius: 12px !important;
-  box-shadow: none !important;
-  z-index: auto !important;
+  box-shadow: 0 16px 40px #000c !important;
+  z-index: 10051 !important;
 }
 
 #scripts #scriptList .script-menu.open .script-menu-dropdown {
@@ -2947,8 +2953,18 @@ document.getElementById('obfDownload').addEventListener('click', function() {
 #scripts #scriptList .script-menu-dropdown button {
   display: block !important;
   width: 100% !important;
-  min-height: 42px !important;
+  min-height: 44px !important;
+  padding: 10px 14px !important;
   text-align: left !important;
+  color: #f4f0fa !important;
+  background: #211b2b !important;
+  border: 1px solid #393044 !important;
+  border-radius: 8px !important;
+}
+
+#scripts #scriptList .script-menu-dropdown button:hover {
+  background: #382337 !important;
+  border-color: #a34c70 !important;
 }
 
 @media(max-width:600px) {
