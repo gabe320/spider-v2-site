@@ -2872,8 +2872,17 @@ document.getElementById('obfDownload').addEventListener('click', function() {
 
 <style id="LUNEX-MENU-FLOW-REPAIR">
 #scripts > .card {
+  position: relative !important;
   overflow: visible !important;
   transform: none !important;
+}
+
+#scripts > .card:nth-child(2) {
+  z-index: 20 !important;
+}
+
+#scripts > .card:nth-child(3) {
+  z-index: 1 !important;
 }
 
 #scripts > .card:hover {
